@@ -559,3 +559,6 @@ const styles = {
     fontSize: '15px'
   }
 };
+
+export default LostItems;
+
