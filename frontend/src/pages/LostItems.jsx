@@ -10,7 +10,10 @@ function LostItems() {
   const [showForm, setShowForm] = useState(false);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const = useState(null);
+  const imageState = useState(null);
+  const image = imageState.at(0);
+  const setImage = imageState.at(1);
+
 
   const [formData, setFormData] = useState({
     name: '',
