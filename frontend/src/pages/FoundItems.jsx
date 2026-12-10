@@ -321,4 +321,3 @@ const styles = {
 };
 
 export default FoundItems;
-
