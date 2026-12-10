@@ -12,6 +12,7 @@ function LostItems() {
   const [loading, setLoading] = useState(true);
   const = useState(null);
 
+
   const [formData, setFormData] = useState({
     name: '',
     category: '',
@@ -41,6 +42,7 @@ function LostItems() {
 
     fetchItems();
   }, []);
+
 
   const handleChange = (e) => {
     setFormData({
