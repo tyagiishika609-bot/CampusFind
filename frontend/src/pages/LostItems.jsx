@@ -12,7 +12,6 @@ function LostItems() {
   const [loading, setLoading] = useState(true);
   const = useState(null);
 
-
   const [formData, setFormData] = useState({
     name: '',
     category: '',
@@ -42,7 +41,6 @@ function LostItems() {
 
     fetchItems();
   }, []);
-
 
   const handleChange = (e) => {
     setFormData({
@@ -102,7 +100,6 @@ function LostItems() {
       setShowForm(false);
 
       alert('Lost item reported successfully!');
-
     } catch (error) {
       console.error('Error:', error);
       alert(error.message || 'Something went wrong.');
@@ -120,7 +117,6 @@ function LostItems() {
 
   return (
     <div style={styles.page}>
-
       <nav style={styles.navbar}>
         <Link to="/" style={styles.logo}>
           <span style={styles.logoIcon}>C</span>
@@ -242,7 +238,6 @@ function LostItems() {
       )}
 
       <main style={styles.content}>
-
         <div style={styles.sectionHeading}>
           <div>
             <span style={styles.sectionTag}>FIND YOUR BELONGINGS</span>
@@ -283,4 +278,281 @@ function LostItems() {
             <p style={styles.emptyText}>Loading lost items...</p>
           ) : filteredItems.length > 0 ? (
             filteredItems.map((item) => (
-              <div style={styles.card} k
+              <div style={styles.card} key={item._id}>
+                {item.image && (
+                  <img
+                    src={
+                      item.image.startsWith('http')
+                        ? item.image
+                        : `${API_URL}${item.image.startsWith('/') ? '' : '/uploads/'}${item.image}`
+                    }
+                    alt={item.itemName}
+                    style={styles.cardImage}
+                  />
+                )}
+
+                <div style={styles.cardTop}>
+                  <span style={styles.categoryBadge}>
+                    {item.category || 'Other'}
+                  </span>
+                  <span style={styles.statusBadge}>
+                    {item.status || 'Lost'}
+                  </span>
+                </div>
+
+                <h3 style={styles.cardTitle}>{item.itemName}</h3>
+                <p style={styles.cardDesc}>{item.description}</p>
+
+                <div style={styles.meta}>
+                  <span>📍 {item.location}</span>
+                  <span>
+                    📅{' '}
+                    {item.dateLost
+                      ? new Date(item.dateLost).toLocaleDateString('en-IN')
+                      : 'N/A'}
+                  </span>
+                </div>
+              </div>
+            ))
+          ) : (
+            <p style={styles.emptyText}>No lost items found.</p>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+const styles = {
+  page: {
+    minHeight: '100vh',
+    background: '#f5f8ff',
+    fontFamily: 'Arial, sans-serif',
+    color: '#172554'
+  },
+  navbar: {
+    background: '#ffffff',
+    padding: '17px 7%',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '15px',
+    boxShadow: '0 2px 12px rgba(15,23,42,0.06)'
+  },
+    logo: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    color: '#172554',
+    fontSize: '22px',
+    fontWeight: 'bold',
+    textDecoration: 'none'
+  },
+  logoIcon: {
+    background: '#2563eb',
+    color: '#ffffff',
+    padding: '8px 12px',
+    borderRadius: '9px'
+  },
+  navLinks: {
+    display: 'flex',
+    gap: '20px',
+    flexWrap: 'wrap'
+  },
+  navLink: {
+    color: '#334155',
+    textDecoration: 'none',
+    fontWeight: 'bold',
+    fontSize: '14px'
+  },
+  hero: {
+    background: 'linear-gradient(120deg, #172554, #1d4ed8)',
+    color: '#ffffff',
+    padding: '50px 7%',
+    textAlign: 'center'
+  },
+  heroTag: {
+    display: 'inline-block',
+    color: '#bfdbfe',
+    fontSize: '12px',
+    letterSpacing: '2px',
+    fontWeight: 'bold',
+    marginBottom: '10px'
+  },
+  reportButton: {
+    marginTop: '20px',
+    background: '#ffffff',
+    color: '#1d4ed8',
+    border: 'none',
+    padding: '13px 22px',
+    borderRadius: '8px',
+    fontWeight: 'bold',
+    fontSize: '14px',
+    cursor: 'pointer'
+  },
+  form: {
+    width: '86%',
+    maxWidth: '900px',
+    margin: '30px auto',
+    background: '#ffffff',
+    padding: '30px',
+    borderRadius: '16px',
+    boxShadow: '0 8px 30px rgba(15,23,42,0.06)',
+    boxSizing: 'border-box'
+  },
+  formHeading: {
+    marginBottom: '20px'
+  },
+  formGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+    gap: '16px'
+  },
+  label: {
+    display: 'block',
+    color: '#334155',
+    fontWeight: 'bold',
+    fontSize: '13px',
+    marginBottom: '6px'
+  },
+  input: {
+    width: '100%',
+    padding: '12px',
+    border: '1px solid #cbd5e1',
+    borderRadius: '8px',
+    fontSize: '14px',
+    boxSizing: 'border-box',
+    marginBottom: '16px'
+  },
+  fileName: {
+    fontSize: '13px',
+    color: '#2563eb',
+    marginTop: '-8px',
+    marginBottom: '16px'
+  },
+  submitButton: {
+    background: '#2563eb',
+    color: '#ffffff',
+    border: 'none',
+    padding: '14px 22px',
+    borderRadius: '8px',
+    fontWeight: 'bold',
+    fontSize: '14px',
+    cursor: 'pointer'
+  },
+  content: {
+    width: '86%',
+    maxWidth: '1250px',
+    margin: '35px auto 60px'
+  },
+  sectionHeading: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '15px',
+    marginBottom: '20px'
+  },
+  sectionTag: {
+    display: 'inline-block',
+    color: '#2563eb',
+    fontSize: '12px',
+    letterSpacing: '1.5px',
+    fontWeight: 'bold'
+  },
+  countBadge: {
+    background: '#eff6ff',
+    color: '#1d4ed8',
+    padding: '8px 14px',
+    borderRadius: '20px',
+    fontWeight: 'bold',
+    fontSize: '13px'
+  },
+  filterBar: {
+    display: 'flex',
+    gap: '12px',
+    flexWrap: 'wrap',
+    marginBottom: '25px'
+  },
+  searchInput: {
+    flex: '1 1 260px',
+    padding: '12px 14px',
+    border: '1px solid #cbd5e1',
+    borderRadius: '8px',
+    fontSize: '14px'
+  },
+  filterSelect: {
+    padding: '12px 14px',
+    border: '1px solid #cbd5e1',
+    borderRadius: '8px',
+    fontSize: '14px',
+    background: '#ffffff'
+  },
+  grid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+    gap: '20px'
+  },
+  card: {
+    background: '#ffffff',
+    borderRadius: '14px',
+    padding: '20px',
+    boxShadow: '0 6px 24px rgba(15,23,42,0.06)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '10px'
+  },
+  cardImage: {
+    width: '100%',
+    height: '180px',
+    objectFit: 'cover',
+    borderRadius: '10px'
+  },
+  cardTop: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+  categoryBadge: {
+    background: '#eff6ff',
+    color: '#1d4ed8',
+    padding: '4px 10px',
+    borderRadius: '12px',
+    fontSize: '12px',
+    fontWeight: 'bold'
+  },
+  statusBadge: {
+    background: '#fef3c7',
+    color: '#b45309',
+    padding: '4px 10px',
+    borderRadius: '12px',
+    fontSize: '12px',
+    fontWeight: 'bold'
+  },
+  cardTitle: {
+    margin: 0,
+    fontSize: '18px'
+  },
+  cardDesc: {
+    margin: 0,
+    color: '#475569',
+    fontSize: '14px',
+    lineHeight: 1.5
+  },
+  meta: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '8px',
+    color: '#64748b',
+    fontSize: '12px',
+    marginTop: 'auto',
+    paddingTop: '8px',
+    borderTop: '1px solid #f1f5f9'
+  },
+  emptyText: {
+    color: '#64748b',
+    fontSize: '15px'
+  }
+};
