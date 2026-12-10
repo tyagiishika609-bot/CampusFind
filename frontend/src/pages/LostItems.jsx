@@ -1,6 +1,8 @@
-
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+
+const API_URL =
+  import.meta.env.VITE_API_URL || 'https://onrender.com';
 
 function LostItems() {
   const [search, setSearch] = useState('');
@@ -8,7 +10,7 @@ function LostItems() {
   const [showForm, setShowForm] = useState(false);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [image, setImage] = useState(null);
+  const = useState(null);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -21,9 +23,7 @@ function LostItems() {
   useEffect(() => {
     const fetchItems = async () => {
       try {
-        const response = await fetch(
-          'http://localhost:5000/api/lost-items'
-        );
+        const response = await fetch(`${API_URL}/api/lost-items`);
 
         if (!response.ok) {
           throw new Error('Failed to fetch lost items');
@@ -72,16 +72,13 @@ function LostItems() {
     }
 
     try {
-      const response = await fetch(
-        'http://localhost:5000/api/lost-items',
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`
-          },
-          body: newItem
-        }
-      );
+      const response = await fetch(`${API_URL}/api/lost-items`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`
+        },
+        body: newItem
+      });
 
       const data = await response.json();
 
@@ -284,381 +281,4 @@ function LostItems() {
             <p style={styles.emptyText}>Loading lost items...</p>
           ) : filteredItems.length > 0 ? (
             filteredItems.map((item) => (
-              <div style={styles.card} key={item._id}>
-
-                {item.image ? (
-                  <img
-                    src={`http://localhost:5000${item.image}`}
-                    alt={item.itemName}
-                    style={styles.itemImage}
-                  />
-                ) : (
-                  <div style={styles.noImage}>
-                    <span>📦</span>
-                    <p>No Image Available</p>
-                  </div>
-                )}
-
-                <div style={styles.cardBody}>
-                  <div style={styles.cardTop}>
-                    <span style={styles.categoryBadge}>
-                      {item.category}
-                    </span>
-
-                    <span style={{
-                      ...styles.statusBadge,
-                      background: item.status === 'Resolved' ? '#dcfce7' : '#fee2e2',
-                      color: item.status === 'Resolved' ? '#15803d' : '#dc2626'
-                    }}>
-                      {item.status || 'Lost'}
-                    </span>
-                  </div>
-
-                  <h3 style={styles.itemTitle}>{item.itemName}</h3>
-
-                  <p style={styles.description}>{item.description}</p>
-
-                  <div style={styles.itemInfo}>
-                    <p>📍 <strong>Location:</strong> {item.location}</p>
-                    <p>📅 <strong>Date:</strong> {new Date(item.dateLost).toLocaleDateString('en-IN')}</p>
-                  </div>
-
-                  <button
-                    style={styles.detailsButton}
-                    onClick={() =>
-                      alert(
-                        `Item: ${item.itemName}\nContact: ${item.contactName}\nEmail: ${item.contactEmail}`
-                      )
-                    }
-                  >
-                    View Details →
-                  </button>
-                </div>
-              </div>
-            ))
-          ) : (
-            <div style={styles.emptyState}>
-              <div style={{ fontSize: '45px' }}>🔎</div>
-              <h3>No Lost Items Found</h3>
-              <p>Try changing your search or category filter.</p>
-            </div>
-          )}
-        </div>
-
-      </main>
-
-      <footer style={styles.footer}>
-        <strong>CampusFind</strong>
-        <p>Helping campus belongings find their way home.</p>
-        <span>© 2026 CampusFind | Campus Lost & Found Portal</span>
-      </footer>
-
-    </div>
-  );
-}
-
-const styles = {
-  page: {
-    minHeight: '100vh',
-    background: '#f5f8ff',
-    fontFamily: 'Arial, sans-serif',
-    color: '#172554'
-  },
-
-  navbar: {
-    background: '#ffffff',
-    padding: '16px 7%',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: '15px',
-    boxShadow: '0 2px 12px rgba(15,23,42,0.06)'
-  },
-
-  logo: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    color: '#172554',
-    fontSize: '22px',
-    fontWeight: 'bold',
-    textDecoration: 'none'
-  },
-
-  logoIcon: {
-    background: '#2563eb',
-    color: '#ffffff',
-    padding: '8px 12px',
-    borderRadius: '9px'
-  },
-
-  navLinks: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '22px'
-  },
-
-  navLink: {
-    color: '#475569',
-    textDecoration: 'none',
-    fontWeight: 'bold',
-    fontSize: '14px'
-  },
-
-  hero: {
-    background: 'linear-gradient(120deg, #172554, #2563eb)',
-    color: '#ffffff',
-    padding: '55px 20px',
-    textAlign: 'center'
-  },
-
-  heroTag: {
-    color: '#bfdbfe',
-    fontSize: '12px',
-    letterSpacing: '2px',
-    fontWeight: 'bold'
-  },
-
-  reportButton: {
-    background: '#ffffff',
-    color: '#2563eb',
-    border: 'none',
-    padding: '14px 23px',
-    borderRadius: '8px',
-    fontSize: '15px',
-    fontWeight: 'bold',
-    cursor: 'pointer',
-    marginTop: '15px'
-  },
-
-  form: {
-    maxWidth: '760px',
-    margin: '30px auto',
-    padding: '30px',
-    background: '#ffffff',
-    borderRadius: '16px',
-    boxShadow: '0 8px 30px rgba(15,23,42,0.07)',
-    boxSizing: 'border-box',
-    width: '90%'
-  },
-
-  formHeading: {
-    marginBottom: '25px'
-  },
-
-  formGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-    gap: '0 18px'
-  },
-
-  label: {
-    display: 'block',
-    marginBottom: '8px',
-    color: '#334155',
-    fontSize: '14px',
-    fontWeight: 'bold'
-  },
-
-  input: {
-    width: '100%',
-    padding: '12px',
-    marginBottom: '18px',
-    border: '1px solid #cbd5e1',
-    borderRadius: '8px',
-    boxSizing: 'border-box',
-    fontSize: '14px',
-    outlineColor: '#2563eb'
-  },
-
-  fileName: {
-    color: '#2563eb',
-    fontSize: '13px'
-  },
-
-  submitButton: {
-    width: '100%',
-    background: '#2563eb',
-    color: '#ffffff',
-    border: 'none',
-    padding: '14px',
-    borderRadius: '8px',
-    fontWeight: 'bold',
-    fontSize: '15px',
-    cursor: 'pointer'
-  },
-
-  content: {
-    width: '90%',
-    maxWidth: '1250px',
-    margin: '45px auto 65px'
-  },
-
-  sectionHeading: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: '15px',
-    marginBottom: '25px'
-  },
-
-  sectionTag: {
-    color: '#2563eb',
-    fontSize: '11px',
-    letterSpacing: '2px',
-    fontWeight: 'bold'
-  },
-
-  countBadge: {
-    background: '#dbeafe',
-    color: '#1d4ed8',
-    padding: '10px 16px',
-    borderRadius: '20px',
-    fontWeight: 'bold',
-    fontSize: '13px'
-  },
-
-  filterBar: {
-    display: 'flex',
-    gap: '15px',
-    flexWrap: 'wrap',
-    marginBottom: '30px'
-  },
-
-  searchInput: {
-    flex: '1 1 250px',
-    padding: '14px',
-    border: '1px solid #dbe3f0',
-    borderRadius: '9px',
-    fontSize: '14px',
-    boxSizing: 'border-box',
-    background: '#ffffff'
-  },
-
-  filterSelect: {
-    width: '220px',
-    maxWidth: '100%',
-    padding: '14px',
-    border: '1px solid #dbe3f0',
-    borderRadius: '9px',
-    fontSize: '14px',
-    background: '#ffffff'
-  },
-
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-    gap: '24px'
-  },
-
-  card: {
-    background: '#ffffff',
-    borderRadius: '15px',
-    overflow: 'hidden',
-    border: '1px solid #e5edff',
-    boxShadow: '0 5px 20px rgba(15,23,42,0.05)'
-  },
-
-  itemImage: {
-    width: '100%',
-    height: '210px',
-    objectFit: 'cover'
-  },
-
-  noImage: {
-    height: '210px',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    background: '#eff6ff',
-    color: '#64748b',
-    fontSize: '14px'
-  },
-
-  cardBody: {
-    padding: '20px'
-  },
-
-  cardTop: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: '8px'
-  },
-
-  categoryBadge: {
-    background: '#dbeafe',
-    color: '#1d4ed8',
-    padding: '6px 11px',
-    borderRadius: '20px',
-    fontSize: '11px',
-    fontWeight: 'bold'
-  },
-
-  statusBadge: {
-    padding: '6px 11px',
-    borderRadius: '20px',
-    fontSize: '11px',
-    fontWeight: 'bold'
-  },
-
-  itemTitle: {
-    color: '#172554',
-    margin: '17px 0 10px',
-    fontSize: '20px'
-  },
-
-  description: {
-    color: '#64748b',
-    fontSize: '14px',
-    lineHeight: '1.6',
-    minHeight: '45px'
-  },
-
-  itemInfo: {
-    color: '#475569',
-    fontSize: '13px',
-    lineHeight: '1.5',
-    marginTop: '15px'
-  },
-
-  detailsButton: {
-    width: '100%',
-    padding: '12px',
-    background: '#2563eb',
-    color: '#ffffff',
-    border: 'none',
-    borderRadius: '8px',
-    cursor: 'pointer',
-    fontWeight: 'bold',
-    marginTop: '10px'
-  },
-
-  emptyText: {
-    textAlign: 'center',
-    gridColumn: '1 / -1'
-  },
-
-  emptyState: {
-    gridColumn: '1 / -1',
-    textAlign: 'center',
-    background: '#ffffff',
-    padding: '45px 20px',
-    borderRadius: '15px',
-    color: '#64748b'
-  },
-
-  footer: {
-    background: '#172554',
-    color: '#bfdbfe',
-    textAlign: 'center',
-    padding: '28px 15px',
-    fontSize: '13px'
-  }
-};
-
-export default LostItems;
+              <div style={styles.card} k
