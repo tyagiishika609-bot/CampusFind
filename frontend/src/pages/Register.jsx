@@ -1,6 +1,8 @@
-
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+
+const API_URL =
+  import.meta.env.VITE_API_URL || 'https://campusfind-odc7.onrender.com';
 
 function Register() {
   const navigate = useNavigate();
@@ -33,22 +35,19 @@ function Register() {
     setMessageType('info');
 
     try {
-      const response = await fetch(
-        'http://localhost:5000/api/auth/register',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            fullName,
-            email,
-            phone,
-            rollNumber,
-            password
-          })
-        }
-      );
+      const response = await fetch(`${API_URL}/api/auth/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          fullName,
+          email,
+          phone,
+          rollNumber,
+          password
+        })
+      });
 
       const data = await response.json();
 
@@ -321,113 +320,4 @@ const styles = {
     boxSizing: 'border-box'
   },
 
-  registerCard: {
-    width: '100%',
-    maxWidth: '460px',
-    background: '#ffffff',
-    padding: '30px 35px',
-    borderRadius: '18px',
-    boxShadow: '0 12px 40px rgba(15,23,42,0.08)',
-    boxSizing: 'border-box'
-  },
-
-  mobileLogo: {
-    display: 'none',
-    alignItems: 'center',
-    gap: '10px',
-    color: '#172554',
-    fontSize: '22px',
-    fontWeight: 'bold',
-    marginBottom: '20px'
-  },
-
-  heading: {
-    textAlign: 'center',
-    marginBottom: '22px'
-  },
-
-  headingIcon: {
-    fontSize: '35px'
-  },
-
-  label: {
-    display: 'block',
-    color: '#334155',
-    fontWeight: 'bold',
-    fontSize: '13px',
-    marginBottom: '7px'
-  },
-
-  input: {
-    width: '100%',
-    padding: '12px',
-    border: '1px solid #cbd5e1',
-    borderRadius: '8px',
-    fontSize: '14px',
-    boxSizing: 'border-box',
-    marginBottom: '15px',
-    outlineColor: '#2563eb'
-  },
-
-  passwordHeading: {
-    display: 'flex',
-    justifyContent: 'space-between'
-  },
-
-  showButton: {
-    border: 'none',
-    background: 'none',
-    color: '#2563eb',
-    cursor: 'pointer',
-    fontWeight: 'bold',
-    marginBottom: '7px'
-  },
-
-  submitButton: {
-    width: '100%',
-    background: '#2563eb',
-    color: '#ffffff',
-    padding: '14px',
-    border: 'none',
-    borderRadius: '8px',
-    fontSize: '15px',
-    fontWeight: 'bold',
-    cursor: 'pointer',
-    marginTop: '5px'
-  },
-
-  divider: {
-    borderTop: '1px solid #e2e8f0',
-    textAlign: 'center',
-    marginTop: '23px',
-    paddingTop: '17px',
-    color: '#94a3b8',
-    fontSize: '11px',
-    letterSpacing: '1px'
-  },
-
-  loginText: {
-    textAlign: 'center',
-    color: '#64748b',
-    fontSize: '14px'
-  },
-
-  link: {
-    color: '#2563eb',
-    textDecoration: 'none',
-    fontWeight: 'bold'
-  },
-
-  homeLink: {
-    textAlign: 'center',
-    marginTop: '18px'
-  },
-
-  backLink: {
-    color: '#64748b',
-    textDecoration: 'none',
-    fontSize: '14px'
-  }
-};
-
-export default Register;
+  registerCard:
