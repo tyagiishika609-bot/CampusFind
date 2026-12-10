@@ -52,7 +52,7 @@ function Register() {
       const data = await response.json();
 
       if (!response.ok) {
-        setMessage(data.message || 'Registration failed!');
+        setMessage(data.message || data.error || `HTTP ${response.status}`);
         setMessageType('error');
         return;
       }
