@@ -1,4 +1,3 @@
-
 const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
@@ -22,10 +21,13 @@ router.post('/register', async (req, res) => {
       });
     }
 
+    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedRollNumber = rollNumber.trim();
+
     const existingUser = await User.findOne({
       $or: [
-        { email: email.toLowerCase() },
-        { rollNumber }
+        { email: normalizedEmail },
+        { rollNumber: normalizedRollNumber }
       ]
     });
 
@@ -38,10 +40,10 @@ router.post('/register', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const newUser = new User({
-      fullName,
-      email,
-      phone,
-      rollNumber,
+      fullName: fullName.trim(),
+      email: normalizedEmail,
+      phone: String(phone).trim(),
+      rollNumber: normalizedRollNumber,
       password: hashedPassword,
       role: 'student'
     });
@@ -58,11 +60,10 @@ router.post('/register', async (req, res) => {
         role: newUser.role
       }
     });
-
   } catch (error) {
     console.error('Registration Error:', error.message);
     return res.status(500).json({
-      message: 'Registration failed'
+      message: error.message || 'Registration failed'
     });
   }
 });
@@ -79,7 +80,7 @@ router.post('/login', async (req, res) => {
     }
 
     const user = await User.findOne({
-      email: email.toLowerCase()
+      email: email.trim().toLowerCase()
     });
 
     if (!user) {
@@ -122,11 +123,10 @@ router.post('/login', async (req, res) => {
         role: user.role || 'student'
       }
     });
-
   } catch (error) {
     console.error('Login Error:', error.message);
     return res.status(500).json({
-      message: 'Login failed'
+      message: error.message || 'Login failed'
     });
   }
 });
