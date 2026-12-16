@@ -1,4 +1,4 @@
-# 🚀 CampusFind — Smart Campus Lost & Found Portal
+# 🚀 CampusFind — Campus Lost & Found Portal
 
 ---
 
